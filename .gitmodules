@@ -3,7 +3,7 @@
 	url = https://github.com/dpiegdon/displace.git
 [submodule "herbstluftwm"]
 	path = herbstluftwm
-	url = https://github.com/herbstluftwm/herbstluftwm
+	url = https://github.com/dpiegdon/herbstluftwm.git
 [submodule "st"]
 	path = st
 	url = https://github.com/dpiegdon/st.git
