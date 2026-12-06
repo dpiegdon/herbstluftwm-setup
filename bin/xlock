@@ -1,5 +1,5 @@
 #!/bin/sh
-pidof i3lock > /dev/null 2>&1 || {
+pgrep -u "$(id -u)" -x i3lock > /dev/null 2>&1 || {
 	which xlock-precommand > /dev/null 2>&1 && xlock-precommand
 	xset dpms 30 30 30
 	LOCKIMG="$HOME/.locked.png"
