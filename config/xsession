@@ -38,32 +38,6 @@ export WINDOWMANAGER
 
 # }}}
 
-# start screenlocker {{{
-
-start_screenlocker() {
-	which xautolock > /dev/null 2>&1 && (
-		KILLEROPT=""
-		BATTERYCOUNT=$(ls -1 /sys/class/power_supply/ | grep BAT > /dev/null 2>&1 | wc -l)
-		[ $BATTERYCOUNT -ge 1 ] && KILLEROPT='-killtime 1 -killer "systemctl suspend"'
-
-		xautolock -locker ~/.qtile/bin/xlock -time 3 \
-			-notify 15 -notifier '/usr/bin/notify-send -u critical -t 14000 -- LOCKING SHORTLY' \
-			$KILLEROPT \
-			&
-
-		XAUTOLOCK_FILE="/tmp/.qtile_xautolock_$!"
-		touch $XAUTOLOCK_FILE
-	)
-}
-
-case `basename "$WINDOWMANAGER"` in
-	herbstluftwm|qtile)
-		start_screenlocker
-		;;
-esac
-
-# }}}
-
 # start dbus {{{
 
 if which dbus-launch >/dev/null && test -z "$DBUS_SESSION_BUS_ADDRESS"; then
