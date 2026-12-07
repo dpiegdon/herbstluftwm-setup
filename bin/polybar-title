@@ -1,0 +1,14 @@
+#!/bin/sh
+# Print the focused window's title for polybar, one line per change.
+# polybar 3.7.2 interprets formatting tags inside window titles (xwindow
+# module), so a title like "%{A1:command:}text%{A}" becomes a clickable area
+# that runs the command. Titles are set by terminal output and web pages, so
+# break up every "%{" and drop control characters before polybar sees them.
+title() {
+	herbstclient get_attr clients.focus.title 2> /dev/null \
+		| tr -d '\000-\037\177' | sed 's/%{/% {/g'
+	echo
+}
+title
+herbstclient --idle '(focus_changed|window_title_changed|tag_changed)' \
+	| while read -r _; do title; done
