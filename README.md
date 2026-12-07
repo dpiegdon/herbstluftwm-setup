@@ -15,6 +15,15 @@ Installation
 
 see ./setup.sh
 
+Host-specific setup
+-------------------
+
+If `config/local.xsession` exists and is executable, `config/xsession` runs
+it just before the window manager starts. It is executed, not sourced: it
+cannot set environment variables for the session, and the login waits until
+it returns (start long-running programs in the background). The file is
+ignored by git.
+
 Useful helper tools
 -------------------
 
@@ -22,29 +31,3 @@ Useful helper tools
 * xwininfo -- window information utility for X
  - xwininfo -root -children
 * xlsclients -- list client applications running on display
-
-Custom polybar
---------------
-
-CURRENTLY NOT USED!
-
-installing custom polybar:
-
-* `libcairo2-dev`
-* `libuv1-dev`
-* `libxcb-randr0-dev`
-* `libxcb-composite0-dev`
-* `libxcb-icccm4-dev`
-* `libxcb-util-dev`
-* `libxcb-ewmh-dev`
-* `libxcb-image0-dev`
-* `libpulse-dev`
-* `xcb-proto`
-
-init submodules
-
-run `build.sh` and use defaults (N) except for:
-
-* pulseaudio: YES
-* polybar-msg: YES
-* parallel make: YES

@@ -1,5 +1,4 @@
 .*.swp
 .ccls-cache
 .swp
-xsession.local
 config/local.xsession
