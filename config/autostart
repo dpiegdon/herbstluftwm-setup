@@ -25,9 +25,9 @@ hc_ui_config() {
 	hc keybind $Mod-Control-Return    spawn terminal -e tmux -2 attach
 	hc keybind $Mod-BackSpace         spawn ~/.herbstluftwm/bin/dmenu_run_history -fn Monoid-7
 	hc keybind $Mod-Escape            spawn xlock
-	hc keybind $Mod-Control-Escape    spawn systemctl hibernate
-	hc keybind $Mod-Shift-Escape      spawn systemctl hibernate
-	hc keybind $Mod-Control-Shift-Escape spawn systemctl hibernate
+	hc keybind $Mod-Control-Escape    spawn ~/.herbstluftwm/bin/xhibernate
+	hc keybind $Mod-Shift-Escape      spawn ~/.herbstluftwm/bin/xhibernate
+	hc keybind $Mod-Control-Shift-Escape spawn ~/.herbstluftwm/bin/xhibernate
 
 	# laptop function row
 	hc keybind XF86AudioMute          spawn amixer sset Master toggle
@@ -57,7 +57,6 @@ hc_ui_config() {
 	hc keybind $Mod-s                 spawn /usr/bin/gnome-screenshot
 	hc keybind $Mod-Shift-s           spawn /usr/bin/gnome-screenshot --window
 	hc keybind $Mod-Alt-s             spawn /usr/bin/gnome-screenshot --interactive
-	hc keybind $Mod-Shift-s           spawn /usr/bin/gnome-screenshot --area
 	hc keybind $Mod-Control-s         spawn /usr/bin/gnome-screenshot        --clipboard
 	hc keybind $Mod-Shift-Control-s   spawn /usr/bin/gnome-screenshot --area --clipboard
 

@@ -1,0 +1,18 @@
+#!/bin/sh
+# Lock the screen, then hibernate, so the session resumes locked.
+# xlock stays in the foreground while locked, hence the background start.
+"$(dirname "$0")/xlock" &
+# wait (max 3s) until i3lock is running
+i=0
+while [ $i -lt 30 ] && ! pgrep -u "$(id -u)" -x i3lock > /dev/null 2>&1; do
+	sleep 0.1
+	i=$((i + 1))
+done
+# i3lock retries to grab keyboard and pointer for about 2s and exits if it
+# cannot get them (or did not start at all): only hibernate if it still runs.
+sleep 3
+pgrep -u "$(id -u)" -x i3lock > /dev/null 2>&1 || {
+	echo "xhibernate: screen is not locked, not hibernating" >&2
+	exit 1
+}
+exec systemctl hibernate
