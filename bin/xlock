@@ -1,10 +1,15 @@
 #!/bin/sh
+# Only one instance at a time: a second run while the first is still
+# starting up must not run i3lock, xset or xlock-postcommand again.
+# Children get fd 9 closed so nothing they leave behind keeps the lock.
+exec 9> "${XDG_RUNTIME_DIR:-$HOME}/.xlock.lock"
+flock -n 9 || exit 0
 pgrep -u "$(id -u)" -x i3lock > /dev/null 2>&1 || {
-	which xlock-precommand > /dev/null 2>&1 && xlock-precommand
+	which xlock-precommand > /dev/null 2>&1 && xlock-precommand 9>&-
 	xset dpms 30 30 30
 	LOCKIMG="$HOME/.locked.png"
 	[ ! -e "$LOCKIMG" ] && LOCKIMG="$HOME/.herbstluftwm/locked.png"
-	i3lock -t -n -i "$LOCKIMG" -f -c 000000
+	i3lock -t -n -i "$LOCKIMG" -f -c 000000 9>&-
 	xset -dpms
-	which xlock-postcommand > /dev/null 2>&1 && xlock-postcommand
+	which xlock-postcommand > /dev/null 2>&1 && xlock-postcommand 9>&-
 }
