@@ -22,7 +22,7 @@ xset -b	# disable bell (pcskr)
 
 # check or pick display manager {{{
 
-if [ -z "$WINDOWMANAGER" ]; then
+if [ -z "$WINDOWMANAGER" ] && [ -r ~/.environment ]; then
 	. ~/.environment
 fi;
 
@@ -74,9 +74,13 @@ fi
 
 # host-specific session setup {{{
 
-[ -e $HOME/.herbstluftwm/config/local.xsession ] && $HOME/.herbstluftwm/config/local.xsession
+[ -x "$HOME/.herbstluftwm/config/local.xsession" ] && "$HOME/.herbstluftwm/config/local.xsession"
 
 # }}}
+
+# the log collects the output of everything started from the window manager:
+# keep it private.
+touch ~/.windowmanager.log && chmod 600 ~/.windowmanager.log
 
 # execute display manager
 exec $WINDOWMANAGER > ~/.windowmanager.log 2>&1
