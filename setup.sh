@@ -19,7 +19,7 @@ rm -Rf build
 mkdir build
 cd build
 cmake ..
-make -j$(nproc)
+make -j"$(nproc)"
 popd
 
 pushd st
@@ -27,16 +27,16 @@ make
 strip st
 popd
 
-rm -rf $HOME/.config/herbstluftwm
-mkdir -p $HOME/.config/herbstluftwm
-ln -s $(pwd)/config/autostart $HOME/.config/herbstluftwm/autostart
+rm -rf "$HOME/.config/herbstluftwm"
+mkdir -p "$HOME/.config/herbstluftwm"
+ln -s "$(pwd)/config/autostart" "$HOME/.config/herbstluftwm/autostart"
 
-rm -rf $HOME/.config/polybar
-mkdir -p $HOME/.config/polybar
-ln -s $(pwd)/config/polybar.ini $HOME/.config/polybar/config.ini
+rm -rf "$HOME/.config/polybar"
+mkdir -p "$HOME/.config/polybar"
+ln -s "$(pwd)/config/polybar.ini" "$HOME/.config/polybar/config.ini"
 
 mkdir -p "$HOME/bin"
-for BINARY in $(pwd)/bin/*; do
+for BINARY in "$(pwd)"/bin/*; do
 	NAME=$(basename "$BINARY")
 	TARGET="$HOME/bin/$NAME"
 	rm -f "$TARGET"
@@ -44,6 +44,6 @@ for BINARY in $(pwd)/bin/*; do
 done;
 
 for L in ~/.xsession ~/.xinitrc; do
-	rm -f $L
-	ln -s $(pwd)/config/xsession $L
+	rm -f "$L"
+	ln -s "$(pwd)/config/xsession" "$L"
 done;

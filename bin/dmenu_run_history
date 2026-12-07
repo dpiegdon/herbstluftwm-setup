@@ -18,7 +18,10 @@ if stest -dqr -n "$cache" $PATH; then
 fi
 unset IFS
 
-awk -v histfile=$historyfile '
+# the history holds full command lines: keep it private.
+touch "$historyfile" && chmod 600 "$historyfile"
+
+awk -v histfile="$historyfile" '
 	BEGIN {
 		while( (getline < histfile) > 0 ) {
 			sub("^[0-9]+\t","")
@@ -27,7 +30,7 @@ awk -v histfile=$historyfile '
 		}
 	} !x[$0]++ ' "$cache" \
 	| dmenu "$@" \
-	| awk -v histfile=$historyfile '
+	| awk -v histfile="$historyfile" '
 		BEGIN {
 			FS=OFS="\t"
 			while ( (getline < histfile) > 0 ) {
@@ -50,4 +53,4 @@ awk -v histfile=$historyfile '
 				print history[f],f | "sort -t '\t' -k1rn >" histfile
 		}
 	' \
-	| while read cmd; do ${SHELL:-"/bin/sh"} -c "$cmd" & done
+	| while read -r cmd; do ${SHELL:-"/bin/sh"} -c "$cmd" & done

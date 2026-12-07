@@ -131,8 +131,6 @@ trackball_setup() {
 		device_button_scrolling "$ID" 8
 		# sensitivity
 		xinput set-prop "$ID" "libinput Accel Speed" 1.0
-		# button + motion scrolling:
-		xinput set-prop "$ID" "libinput Scroll Method Enabled" 0 0 1
 	done
 }
 
@@ -173,7 +171,7 @@ laptop() {
 	for ID in $IDS; do
 		device_enable "$ID"
 		# enable two-/three-finger presses
-		xinput set-prop "$ID" "libinput Click Method Enabled" 0, 1
+		xinput set-prop "$ID" "libinput Click Method Enabled" 0 1
 	done
 }
 

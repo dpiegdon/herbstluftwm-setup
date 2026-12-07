@@ -167,8 +167,6 @@ hc_ui_config() {
 	MouseLeft=Button1
 	MouseMiddle=Button2
 	MouseRight=Button3
-	MouseScrollUp=Button4
-	MouseScrollDown=Button5
 	MousePrev=Button8
 	MouseNext=Button9
 	hc mouseunbind --all
@@ -287,7 +285,7 @@ xsetroot -solid '#220033'
 hc_ui_config
 
 iter=10
-while [ $iter -gt 0 ] && pgrep polybar && polybar-msg cmd quit; do
+while [ $iter -gt 0 ] && pgrep -x -u "$(id -u)" polybar && polybar-msg cmd quit; do
 	sleep 0.1;
 	let iter--
 	echo "awaiting... $iter"
@@ -298,7 +296,7 @@ for BINARY in	polybar \
 		blueman-applet \
 		vmware-user \
 		; do
-	which $BINARY && { pgrep $BINARY || ($BINARY &) }
+	which $BINARY && { pgrep -x -u "$(id -u)" $BINARY || ($BINARY &) }
 done;
 
 xsetroot -solid '#330011'
