@@ -280,6 +280,8 @@ hc_ui_config() {
 	hc unlock
 }
 
+command -v hsetroot > /dev/null 2>&1 || alias hsetroot=xsetroot
+
 hsetroot -solid '#000044'
 
 (command -v picom > /dev/null 2>&1 && picom&)
