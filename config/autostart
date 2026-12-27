@@ -280,7 +280,11 @@ hc_ui_config() {
 	hc unlock
 }
 
-xsetroot -solid '#220033'
+hsetroot -solid '#000044'
+
+(command -v picom > /dev/null 2>&1 && picom&)
+
+hsetroot -solid '#220033'
 
 hc_ui_config
 
@@ -299,4 +303,4 @@ for BINARY in	polybar \
 	which $BINARY && { pgrep -x -u "$(id -u)" $BINARY || ($BINARY &) }
 done;
 
-xsetroot -solid '#330011'
+hsetroot -solid '#330011'
